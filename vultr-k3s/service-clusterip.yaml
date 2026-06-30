@@ -1,0 +1,16 @@
+# Service tipo ClusterIP, usado como backend del Ingress.
+# k3s incluye Traefik como Ingress Controller por defecto, asi que
+# no es necesario instalar nada adicional.
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: web-service-clusterip
+spec:
+  type: ClusterIP
+  selector:
+    app: web-demo
+  ports:
+    - port: 80
+      targetPort: 8080
+      protocol: TCP

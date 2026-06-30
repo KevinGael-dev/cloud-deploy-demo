@@ -1,0 +1,23 @@
+# Ingress basico usando Traefik (incluido por defecto en k3s).
+# Reemplaza el host por tu dominio real o usa la IP publica del
+# servidor Vultr con un host "nip.io" para pruebas sin DNS, por ejemplo:
+#   demo.<IP-PUBLICA>.nip.io   (ej. demo.45.32.10.5.nip.io)
+
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: web-ingress
+  annotations:
+    kubernetes.io/ingress.class: "traefik"
+spec:
+  rules:
+    - host: demo.tu-ip-publica.nip.io
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: web-service-clusterip
+                port:
+                  number: 80

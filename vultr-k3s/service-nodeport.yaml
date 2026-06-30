@@ -1,0 +1,17 @@
+# Service tipo NodePort: expone la app en un puerto fijo (30080)
+# directamente en la IP del nodo Vultr. Util para pruebas rapidas
+# sin depender de un Ingress.
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: web-service-nodeport
+spec:
+  type: NodePort
+  selector:
+    app: web-demo
+  ports:
+    - port: 80
+      targetPort: 8080
+      nodePort: 30080
+      protocol: TCP

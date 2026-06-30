@@ -1,0 +1,37 @@
+# Deployment para el cluster k3s en Vultr
+# IMPORTANTE: reemplaza la imagen por la que subiste a tu registro
+# (ej. ghcr.io/tu-usuario/cloud-deploy-demo:latest o Docker Hub)
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web-deployment
+  labels:
+    app: web-demo
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: web-demo
+  template:
+    metadata:
+      labels:
+        app: web-demo
+    spec:
+      containers:
+        - name: web
+          image: ghcr.io/tu-usuario-github/cloud-deploy-demo:latest
+          ports:
+            - containerPort: 8080
+          env:
+            - name: PLATFORM
+              value: "Vultr k3s (Self-managed Kubernetes)"
+            - name: PORT
+              value: "8080"
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "64Mi"
+            limits:
+              cpu: "250m"
+              memory: "128Mi"
